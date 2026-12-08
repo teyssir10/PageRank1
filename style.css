@@ -1,0 +1,142 @@
+/* =====================================================================
+   style.css  —  L'APPARENCE DU SITE (couleurs, tailles, disposition)
+   ===================================================================== */
+
+/* --- Général --- */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f3f5f9;
+  color: #1c2840;
+  font-size: 17px;
+}
+h2 { margin: 0 0 16px; font-size: 26px; color: #23395f; }
+h3 { margin: 22px 0 10px; font-size: 19px; color: #23395f; }
+small { color: #7a869a; font-weight: normal; }
+table { width: 100%; border-collapse: collapse; font-size: 16px; }
+th, td { border: 1px solid #e3e8f0; padding: 8px 10px; text-align: left; }
+th { background: #eef2fb; }
+
+/* --- En-tête bleu --- */
+header {
+  background: #23395f;
+  color: white;
+  padding: 22px 40px;
+}
+header h1 { margin: 0; font-size: 32px; }
+header p { margin: 4px 0 0; color: #c7d3ea; }
+
+/* --- Disposition : 2 colonnes (gauche = site, droite = résultats) --- */
+main {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 26px;
+  padding: 26px 40px;
+  max-width: 1800px;
+  margin: auto;
+}
+.carte {
+  background: white;
+  border: 1px solid #e3e8f0;
+  border-radius: 12px;
+  padding: 26px;
+}
+
+/* --- Champs et boutons --- */
+input, select, button { font: inherit; }
+input, select {
+  border: 1px solid #ccd5e3;
+  border-radius: 6px;
+  padding: 10px;
+  min-width: 0;
+}
+aside > select { width: 100%; }
+button {
+  background: #e7edfc;
+  color: #2f4ea8;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: 600;
+}
+button:hover { filter: brightness(0.95); }
+button.principal {
+  width: 100%;
+  margin-top: 18px;
+  padding: 15px;
+  background: #4e6ef0;
+  color: white;
+  font-size: 19px;
+}
+.ligne { display: flex; gap: 6px; align-items: center; margin: 6px 0; }
+.ligne input, .ligne select { flex: 1; }
+#curseurD { width: 100%; }
+label { font-weight: 600; display: block; margin-bottom: 5px; }
+
+/* --- Listes de pages et de liens --- */
+.liste { list-style: none; padding: 0; margin: 0; }
+.liste li {
+  display: flex; align-items: center; gap: 6px;
+  padding: 5px 0; border-bottom: 1px solid #eef1f6;
+}
+.liste li small { margin-left: auto; font-size: 14px; }
+.liste li button { background: none; color: #b05a68; padding: 0 6px; }
+.liste.petite { max-height: 240px; overflow-y: auto; font-size: 16px; }
+.liste.petite li { justify-content: space-between; }
+.pastille {
+  display: inline-block; width: 13px; height: 13px;
+  border-radius: 50%; margin-right: 6px; vertical-align: middle;
+}
+
+/* --- Onglets --- */
+#onglets { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 2px solid #e3e8f0; margin-bottom: 14px; }
+#onglets button { background: none; color: #6b778c; border-radius: 6px 6px 0 0; font-size: 18px; padding: 12px 18px; }
+#onglets button.actif { background: #4e6ef0; color: white; }
+.cache { display: none; }
+
+/* --- Petits éléments --- */
+.message { color: #b0304e; font-weight: 600; min-height: 1px; margin: 0; }
+.aide { color: #7a869a; font-size: 15px; }
+.a-retenir { background: #eaf6ef; border-left: 4px solid #1f9e70; padding: 10px 12px; border-radius: 6px; }
+.formule { background: #eef2fb; padding: 10px; text-align: center; font-family: Consolas, monospace; border-radius: 6px; }
+.defile { overflow-x: auto; max-height: 520px; overflow-y: auto; }
+tr.final td { background: #e7edfc; font-weight: bold; }
+.deux-colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+/* --- Les 4 cases de résumé --- */
+.resume { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.resume div { background: #f6f8fc; border: 1px solid #e3e8f0; border-radius: 8px; padding: 14px; color: #7a869a; font-size: 15px; }
+.resume small { display: block; }
+.resume b { display: block; font-size: 30px; color: #1c2840; margin: 4px 0; }
+
+/* --- Barres des scores --- */
+.barre-ligne { display: flex; align-items: center; gap: 10px; margin: 14px 0; }
+.barre-ligne span { width: 120px; text-align: right; font-size: 16px; }
+.barre-ligne b { width: 70px; font-size: 16px; }
+.barre { flex: 1; background: #eef1f6; border-radius: 4px; height: 28px; }
+.barre div { height: 100%; border-radius: 4px; }
+
+/* --- Graphes SVG --- */
+svg { width: 100%; background: #fafbfd; border: 1px solid #eef1f6; border-radius: 8px; }
+svg text.nom { font-size: 13px; font-weight: 600; fill: #1c2840; }
+svg text.axe { font-size: 11px; fill: #7a869a; }
+.legende { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; font-size: 16px; }
+
+/* --- Vérifications --- */
+.verifs { list-style: none; padding: 0; }
+.verifs li { padding: 12px 16px; margin: 6px 0; border-radius: 6px; }
+.verifs .oui { background: #eaf6ef; color: #17714f; }
+.verifs .non { background: #fdecef; color: #a12a45; }
+.verifs .neutre { background: #f3f5f9; color: #7a869a; }
+
+/* --- Expériences --- */
+.experience { border: 1px solid #e3e8f0; border-radius: 8px; padding: 4px 14px 14px; margin-bottom: 14px; }
+.experience table { margin-top: 10px; }
+
+/* --- Petit écran (téléphone) : une seule colonne --- */
+@media (max-width: 900px) {
+  main { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+  table { display: block; overflow-x: auto; }
+  .deux-colonnes, .resume { grid-template-columns: 1fr 1fr; }
+}

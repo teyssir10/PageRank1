@@ -1,0 +1,23 @@
+PROJET PAGERANK — VERSION SIMPLE
+================================
+
+5 fichiers seulement :
+  pagerank.py   -> tout le calcul (Python + numpy)
+  server.py     -> petit serveur qui relie la page au calcul
+  index.html    -> la structure de la page
+  style.css     -> les couleurs et la mise en page
+  script.js     -> fait marcher les boutons et affiche les résultats
+
+INSTALLATION (une seule fois)
+  pip install numpy
+
+LANCER LE SITE
+  python server.py
+  -> le navigateur s'ouvre sur http://localhost:8000
+  -> pour arrêter : Ctrl + C dans le terminal
+
+LANCER LES VÉRIFICATIONS (Étape 5)
+  python pagerank.py
+
+SI LE PORT 8000 EST DÉJÀ UTILISÉ
+  Ferme l ancien projet (fenêtres backend/frontend), ou lance : taskkill /F /IM python.exe

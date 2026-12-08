@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PageRank — Chaînes de Markov</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== EN-TÊTE ===================== -->
+  <header>
+    <h1>PageRank</h1>
+    <p>Classer des pages web avec une chaîne de Markov à temps discret</p>
+  </header>
+
+  <main>
+
+    <!-- ===================== PARTIE GAUCHE : LE SITE ===================== -->
+    <aside class="carte">
+      <h2>1. Le site web</h2>
+
+      <label for="choixExemple">Exemple</label>
+      <select id="choixExemple"></select>
+
+      <h3>Pages</h3>
+      <ul id="listePages" class="liste"></ul>
+      <div class="ligne">
+        <input id="nouvellePage" placeholder="Nom de la page">
+        <button id="btnAjouterPage">Ajouter</button>
+      </div>
+
+      <h3>Liens</h3>
+      <div class="ligne">
+        <select id="lienDepart"></select>
+        <span>→</span>
+        <select id="lienArrivee"></select>
+        <button id="btnAjouterLien">Ajouter</button>
+      </div>
+      <ul id="listeLiens" class="liste petite"></ul>
+
+      <h3>Facteur d'amortissement d = <span id="valeurD">0.85</span></h3>
+      <input type="range" id="curseurD" min="0.5" max="0.99" step="0.01" value="0.85">
+      <p class="aide" id="texteD"></p>
+
+      <button id="btnCalculer" class="principal">Calculer le PageRank</button>
+
+      <h3>Mes sites enregistrés</h3>
+      <div class="ligne">
+        <input id="nomSite" placeholder="Nom pour enregistrer">
+        <button id="btnSauver">Enregistrer</button>
+      </div>
+      <ul id="listeSauves" class="liste petite"></ul>
+    </aside>
+
+    <!-- ===================== PARTIE DROITE : LES RÉSULTATS ===================== -->
+    <section class="carte">
+      <h2>2. Les résultats</h2>
+
+      <nav id="onglets">
+        <button data-onglet="classement" class="actif">Classement</button>
+        <button data-onglet="convergence">Convergence</button>
+        <button data-onglet="matrices">Matrices P et G</button>
+        <button data-onglet="verification">Vérification</button>
+        <button data-onglet="experiences">Expériences</button>
+        <button data-onglet="theorie">Théorie</button>
+      </nav>
+
+      <p id="message" class="message"></p>
+
+      <!-- Onglet 1 : classement -->
+      <div id="classement" class="onglet">
+        <div id="resume" class="resume"></div>
+        <div class="deux-colonnes">
+          <div><h3>Graphe des pages</h3><svg id="graphe" viewBox="0 0 400 300"></svg>
+            <p class="aide">Plus le rond est gros, plus la page est importante.</p></div>
+          <div><h3>Scores</h3><div id="barres"></div></div>
+        </div>
+        <h3>Classement final</h3>
+        <table id="tableClassement"></table>
+        <p class="a-retenir">À retenir : la qualité des liens compte plus que leur nombre.</p>
+      </div>
+
+      <!-- Onglet 2 : convergence -->
+      <div id="convergence" class="onglet cache">
+        <p>On part de π<sub>0</sub> = (1/n, …, 1/n), puis on répète π<sub>k+1</sub> = π<sub>k</sub> × G
+           jusqu'à ce que l'écart soit plus petit que 0,000001.</p>
+        <h3>Score de chaque page à chaque tour</h3>
+        <svg id="courbe" viewBox="0 0 600 260"></svg>
+        <div id="legendeCourbe" class="legende"></div>
+        <h3>Tableau des tours</h3>
+        <div class="defile"><table id="tableTours"></table></div>
+      </div>
+
+      <!-- Onglet 3 : matrices -->
+      <div id="matrices" class="onglet cache">
+        <h3>Matrice de transition P <small>(chance d'aller de la ligne vers la colonne)</small></h3>
+        <div class="defile"><table id="tableP"></table></div>
+        <p class="formule" id="formuleG"></p>
+        <h3>Matrice Google G</h3>
+        <div class="defile"><table id="tableG"></table></div>
+      </div>
+
+      <!-- Onglet 4 : vérification -->
+      <div id="verification" class="onglet cache">
+        <ul id="listeVerifs" class="verifs"></ul>
+        <h3>Comparaison des deux méthodes</h3>
+        <table id="tableMethodes"></table>
+      </div>
+
+      <!-- Onglet 5 : expériences -->
+      <div id="experiences" class="onglet cache">
+        <div class="experience">
+          <h3>1. Changer d</h3>
+          <p>Que se passe-t-il avec d = 0,5 ; 0,85 ; 0,95 et 1 ?</p>
+          <button id="btnExpD">Lancer</button>
+          <div id="resultatExpD"></div>
+        </div>
+        <div class="experience">
+          <h3>2. Ajouter un lien</h3>
+          <p>Si on ajoute un lien vers une page, son score monte-t-il ?</p>
+          <div class="ligne">
+            <select id="expDepart"></select><span>→</span><select id="expArrivee"></select>
+            <button id="btnExpLien">Tester</button>
+          </div>
+          <div id="resultatExpLien"></div>
+        </div>
+        <div class="experience">
+          <h3>3. Qualité des liens</h3>
+          <p>Un lien venant de la page la plus forte aide-t-il plus qu'un lien venant de la plus faible ?</p>
+          <div class="ligne">
+            <select id="expCible"></select>
+            <button id="btnExpQualite">Comparer</button>
+          </div>
+          <div id="resultatExpQualite"></div>
+        </div>
+      </div>
+
+      <!-- Onglet 6 : théorie -->
+      <div id="theorie" class="onglet cache">
+        <p class="a-retenir">Une page est importante si beaucoup de pages font un lien vers elle,
+          et encore plus si ces liens viennent de pages importantes.</p>
+        <h3>L'internaute aléatoire</h3>
+        <p>Il est sur une page, clique sur un lien au hasard, arrive sur une autre page, et recommence très longtemps.
+           Le pourcentage de temps passé sur chaque page est son score PageRank.</p>
+        <h3>Le lien avec les chaînes de Markov</h3>
+        <table>
+          <tr><th>Notion</th><th>Dans le projet</th></tr>
+          <tr><td>États</td><td>les pages web</td></tr>
+          <tr><td>Temps discret</td><td>chaque clic est une étape</td></tr>
+          <tr><td>Probabilités de transition</td><td>la matrice P</td></tr>
+          <tr><td>Propriété de Markov</td><td>le prochain clic dépend seulement de la page actuelle</td></tr>
+          <tr><td>Distribution stationnaire</td><td>le score PageRank : π = π × G</td></tr>
+        </table>
+        <h3>Pourquoi d = 0,85 ?</h3>
+        <p>85 % du temps l'internaute suit un lien, 15 % du temps il saute sur une page au hasard.
+           Sans ces sauts, il pourrait rester bloqué dans une boucle ou sur une page sans lien,
+           et une page sans lien entrant aurait 0. Avec les sauts, le calcul se stabilise toujours.</p>
+        <h3>Limites</h3>
+        <p>L'internaute ne clique pas vraiment au hasard ; Google utilise d'autres critères ;
+           avec des millions de pages il faut des techniques spéciales.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
